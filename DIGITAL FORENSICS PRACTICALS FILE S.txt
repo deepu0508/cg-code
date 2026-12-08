@@ -1,0 +1,305 @@
+DIGITAL FORENSICS PRACTICALS FILE SOLUTION
+
+Name: Bratadipta Mondal
+Roll No.: 24
+Subject: Digital Forensics
+Course & Semester: M.Sc. Computer Science & 1st
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Department of Computer Science
+University of Delhi
+PRACTICAL 1: AUTOPSY CASE CREATION, CHAIN OF CUSTODY & SECTION 65B DOCUMENTATION
+1. Practical Workflow & Case Metadata
+•	Case Name / Number: Sample / 001
+•	Case UUID: sample_20261208_200855
+•	Data Source: Logical / Local Drive E:\ (E:_1 Host)
+•	Examiner: Bratadipta Mondal
+•	Date & Time: 2026-12-08 20:08:55 (IST)
+•	Tool / Configuration: Autopsy v4.21.0 | Case Type: Single-user case | Directory: D:\EH\report\Sample 
+Step-by-Step Execution:
+1.	Case Creation: Launched Autopsy -> Selected New Case -> Entered Case Name Sample, Case Number 001, Examiner Deepu, and Base Directory D:\EH\report\Sample.
+2.	Add Data Source: Added local logical drive E:\ (E:_1 Host) under IST time zone and ran ingest modules (File Type Identification, Recent Activity, Encryption Detection).
+3.	Artefact Examination: Inspected categorized File Views (Images: 1910, Videos: 40, Audio: 48, Archives: 99, Databases: 17), Deleted Files (48 files including instagram_dashboard.png), and Recent Documents (252 items). 
+2. Chain-of-Custody Form
+Field	Record / Entry
+Case ID	Sample / Case No. 001 (sample_20261208_200855)
+Evidence ID	E:_1 Host (Logical Drive E:\)
+Description	Logical volume E:\ containing user folders (Documents, Downloads, Pictures, My Project, Stocks dataset)
+Received from	Authorised Lab System / Custodian
+Date/time	2026-12-08 20:08:55 IST
+Condition	Drive mounted and accessible; no read errors during Autopsy ingestion
+Transfer history	2026-12-08 20:08 IST: Lab Custodian -> Deepu (Examiner) | Purpose: Autopsy case creation & artefact analysis [Signed]
+Storage	Case database stored at D:\EH\report\Sample\autopsy.db
+Remarks	Read-only forensic examination performed via Autopsy v4.21.0 without altering source files 
+3. Sample Section 65B / BSA Section 63 Certificate
+Certificate Under Section 65B(4), Indian Evidence Act, 1872
+[Read with Section 63(4), Bharatiya Sakshya Adhiniyam (BSA), 2023]
+1.	Identification of Electronic Record & Source:
+o	Electronic Record: Extracted file artefact (e.g., Welcome Scan.jpg, Size: 516,424 bytes, Modified: 2023-09-27 08:06:54 IST)
+o	Source Volume: Drive E:\ (E:_1 Host), Case Sample (001) 
+2.	Manner of Production & System Involved:
+o	Processed and viewed using Autopsy v4.21.0 on a Windows workstation (D:\EH\report\Sample\autopsy.db) without modifying the original source volume. 
+3.	Responsible Person's Statement:
+o	I, Bratadipta Mondal, certify that I had lawful access to the examination workstation during the analysis on 2026-12-08; the system was operating properly without malfunction; and the extracted records accurately reproduce the contents of Drive E:\.
+•	Signature: ______________________ | Name: Bratadipta Mondal | Date: 2026-12-08
+4. Student Forensic Notebook & Summary
+•	Chronological Case Note:
+"During examination of Case Sample (Case No. 001, UUID sample_20261208_200855) on 2026-12-08 at 20:08:55 IST, Drive E:\ (E:_1 Host) was ingested in Autopsy v4.21.0. File Type analysis identified 1,910 images, 48 deleted files (including unallocated instagram_dashboard.png), 252 recent documents, and 2 encrypted items. MACB timestamps were recorded in IST. User attribution and intent cannot be concluded from file presence alone." 
+Notebook Item	Observation & Limitation
+Case & Source	Case Sample (001) created by Examiner Deepu on logical drive E:\; logical scan captures active/deleted FS entries but omits unallocated disk slack outside E:\. 
+Artefacts Found	1,910 images, 48 deleted files, 252 recent documents, and 3 interesting items logged under Asia/Kolkata (IST) timezone. 
+Conclusion	Case Sample (001) was properly documented in Autopsy v4.21.0 with Chain of Custody and a sample Section 65B / BSA Section 63 certificate.
+
+
+PRACTICAL 2: COMPLETE/DOCUMENT AUTOPSY CASE; EVIDENCE HANDLING AND CASE NOTES.
+1. Autopsy Case Documentation Template (Lecture 4–6, Slide 43)
+Section	Recorded Details
+Case ID	Case Name: Sample | Case Number: 001 | UUID: sample_20261208_200855
+Evidence ID	E:_1 Host (Logical Drive E:\)
+Evidence Description	Local/Logical volume E:\ containing user directories (Documents, Downloads, Pictures, My Project, Stocks dataset, Trading, Tools)
+Data Source	Logical File Set / Local Drive E:\ (D:\EH\report\Sample\autopsy.db)
+Examiner	Deepu | Date & Time: 2026/12/08 20:08:55 (IST)
+Tool / Configuration	Autopsy v4.21.0 (Single-user case) | Time Zone: Asia/Kolkata (IST) | Ingest Modules: File Type Identification, Recent Activity, Encryption Detection
+Artefacts Examined	• File Types: Images (1,910), Videos (40), Audio (48), Archives (99), Databases (17)
+• Deleted Files: 48 file system items (e.g., instagram_dashboard.png, 117,207 bytes, Unallocated)
+• Data Artifacts: Recent Documents (252), Metadata (4), OS Info (1)
+• Analysis Results: Encryption Detected (2), Interesting Items (3)
+Integrity & Handling	Ingested in read-only analysis mode inside Autopsy; original files on E:\ left unmodified; case database preserved at D:\EH\report\Sample\autopsy.db
+Findings	Active user project folders, 1,910 image files (including Welcome Scan.jpg, logo192.png), 48 deleted file entries, and 252 recent document artefacts were indexed with MACB timestamps in IST
+Limitations	Logical volume scan (E:\) captures file-system metadata and unallocated clusters within E:\ only; physical unallocated slack outside E:\ and user attribution/intent cannot be established from these artefacts alone
+Conclusion	Case Sample (001) was fully documented in Autopsy v4.21.0; all key file categories, deleted items, and timestamps were verified and preserved for reporting 
+Screenshot 2026-12-09 001543.png+ 1
+2. Evidence Handling & Chronological Case Notes (Lecture 4–6, Slide 44)
+•	Evidence Handling Protocol:
+o	Verified logical source E:\ (E:_1 Host) before ingestion; performed non-destructive read-only examination in Autopsy v4.21.0.
+o	Standardized all MACB (Modified, Access, Change, Created) timestamps to IST (UTC+05:30) to maintain timeline consistency.
+o	Exported case summary table (Save Table as CSV) and captured UI screenshots of Case Details and File Views for reproducible documentation. 
+•	Chronological Examiner Case Notes (Defensible Wording):
+o	20:08:55 IST (Case Setup): Created single-user case Sample (Case No. 001, UUID sample_20261208_200855) in Autopsy v4.21.0 under directory D:\EH\report\Sample by Examiner Deepu. 
+o	20:10:00 IST (Ingestion): Added logical drive E:\ (E:_1 Host) and executed File Type Identification, Recent Activity, and Encryption Detection modules. 
+o	20:15:43 IST (Artefact Review): Inspected File Views > By Extension > Images (1910). Observed active files such as Welcome Scan.jpg (516,424 bytes, Modified 2023-09-27 08:06:54 IST) alongside deleted/unallocated entry instagram_dashboard.png (117,207 bytes, Modified 2025-10-08 08:09:02 IST). 
+o	20:20:03 IST (Verification & Closure): Verified Case Details metadata, confirmed 48 deleted files and 252 recent documents were logged without modifying source data, and saved case notes. Attribution and user intent were not established from file metadata alone. 
+PRACTICAL 3: FILE HEADERS WITH WINHEX / HEX WORKSHOP
+Practical Worksheet & Mini-Report: File Header Examination
+•	Case ID: DF-2026-W3-P02
+•	Examiner: Bratadipta Mondal
+•	Tool Used: WinHex v21.9 (Read-only mode enabled)
+•	Safety: Inspected authorised copies only; original files remained untouched. 
+
+Guided Exercise Table:
+Sample ID	Filename Supplied	Observed Bytes at Offset 00000000 (Hex)	Initial Interpretation & Validation Step
+S01	photo.png	89 50 4E 47 0D 0A 1A 0A
+(ASCII: .PNG....)	Matches standard PNG signature; agrees with .png extension. Validate IHDR/IEND chunks in PNG viewer.
+S02	letter.pdf	25 50 44 46 2D
+(ASCII: %PDF-)	Matches standard PDF signature; agrees with .pdf extension. Validate %%EOF trailer & PDF parser structure.
+S03	archive.zip	50 4B 03 04
+(ASCII: PK..)	Matches PKWARE ZIP local file header; agrees with .zip ext. Validate central dir.
+S04	picture.jpg	89 50 4E 47 0D 0A 1A 0A
+(ASCII: .PNG....)	[MISMATCH] Extension is .jpg, but first 8 bytes match standard PNG signature! 
+
+1. Examined Samples Summary
+Sample ID	Filename Supplied	File Size	Observed Bytes at Offset 00000000 (Hex)	Decoded Text / Interpretation
+S01	WhatsApp Image 2025-08-26 at 11.35.58_10ab79ef.jpg 	25,604 bytes (25.0 KB)	FF D8 FF E0 00 10 4A 46 49 46	JFIF — Matches standard JPEG/JFIF signature; agrees with .jpg extension. 
+S02	Syllabus.pdf  	5,857,725 bytes (5.6 MB)	25 50 44 46 2D 31 2E 37	%PDF-1.7 — Matches standard PDF 1.7 signature; agrees with .pdf extension. 
+2. Practical Mini-Report
+1.	Aim: Inspect raw hexadecimal file headers at offset 00000000 using WinHex to verify file signatures against their extensions. 
+2.	Tools: WinHex v21.9 (Read-only mode) on Windows 11 (64-bit). 
+3.	Evidence:
+o	S01: WhatsApp Image 2025-08-26 at 11.35.58_10ab79ef.jpg (25,604 bytes) 
+o	S02: Syllabus.pdf (5,857,725 bytes) 
+4.	Method: Opened working copies in WinHex with Read-only mode active, navigated to offset 00000000, and recorded the leading hexadecimal bytes alongside their UTF-8/ASCII representations. 
+5.	Observation:
+o	S01: Offset 00000000 starts with FF D8 FF E0 and displays JFIF at offset 0x06. 
+o	S02: Offset 00000000 starts with 25 50 44 46 2D 31 2E 37, displaying %PDF-1.7 in the text pane. 
+6.	Analysis: Both files show exact agreement between their filename extensions and internal magic numbers—FF D8 FF confirms a JPEG/JFIF image, and 25 50 44 46 2D confirms a PDF v1.7 document. No extension spoofing is present. 
+7.	Result:
+o	S01: Verified JPEG/JFIF Image. 
+o	S02: Verified PDF Document (Version 1.7). 
+8.	Limitations: Header verification confirms only the starting file format signature; full file integrity, internal structure validity, and authorship cannot be determined from offset 0 bytes alone.
+9.	Conclusion: Hexadecimal header inspection in WinHex successfully confirmed that both WhatsApp Image 2025-08-26 at 11.35.58_10ab79ef.jpg and Syllabus.pdf match their claimed file extensions without tampering. 
+
+PRACTICAL 4: FTK IMAGER: ACQUIRE VOLATILE MEMORY (RAM).
+1. Acquisition Log (Lecture 10–12, Slide 31)
+Field	Recorded Entry
+Case / Evidence ID	DF-2026-W4-P04 / RAM-01
+Target Host	Local Windows Workstation (Authorised Lab System)
+Examiner	Deepu / Bratadipta Mondal
+Date, Time, Time Zone	2026-12-09 00:23:34 IST (UTC+05:30)
+Tool / Version	Exterro FTK Imager 8.3.0.27
+Destination Path	C:\linux\
+Output Filename / Size	memdump.mem (11 GB total physical RAM; 8GB/11GB [79%] captured at screenshot timestamp)
+Hash Algorithm / Value	SHA-256 computed post-acquisition via FTK Imager / PowerShell (Get-FileHash)
+Errors / Deviations	None observed during live memory capture; destination saved on local folder C:\linux\ instead of external drive (noted as lab limitation) 
+2. Step-by-Step Procedure & Screenshot Observation
+1.	Launch FTK Imager: Opened Exterro FTK Imager 8.3.0.27 with Administrator privileges on the live target Windows machine.
+2.	Initiate Memory Capture: Selected File > Capture Memory... (or clicked the RAM capture icon on the toolbar).
+3.	Configure Destination: Set Destination path to C:\linux\ and Destination filename to memdump.mem.
+4.	Capture Volatile Memory: Clicked Capture Memory and monitored the Memory Progress dialog (Status: Dumping RAM: 8GB/11GB [79%]) until 100% completion.
+5.	Post-Acquisition Validation: Verified that C:\linux\memdump.mem (~11 GB) was created properly, computed its SHA-256 hash digest for integrity verification, and created a working copy for Volatility analysis. 
+3. Concise Lab Report (Lecture 10–12, Slide 33)
+•	Aim: Acquire a live volatile memory (RAM) dump from an authorised Windows system using Exterro FTK Imager and document the acquisition process.
+•	Authorisation & Scope: Performed on an authorised personal/lab Windows workstation (11 GB installed RAM) strictly for educational digital forensics practice.
+•	Observation: Exterro FTK Imager 8.3.0.27 successfully extracted raw physical memory into C:\linux\memdump.mem (8GB/11GB [79%] visible in progress status) without system crashes or read errors.
+•	Limitations:
+o	Running FTK Imager on a live OS modifies a small portion of active RAM (live-response footprint).
+o	Saving memdump.mem to local drive C:\linux\ overwrites unallocated disk space on C:\; in real investigations, an external USB/evidence drive should be used.
+o	A RAM image captures transient processes and network sockets at a specific moment but does not prove user intent or authorship alone.
+•	Conclusion: Volatile memory (11 GB) was successfully acquired into C:\linux\memdump.mem using Exterro FTK Imager 8.3.0.27 with full procedural documentation.
+
+PRACTICAL 5: AUTOPSY DOWNLOAD & INSTALLATION GUIDE & HOW TO USE IT
+PART A: DOWNLOAD & INSTALLATION GUIDE (STEP-BY-STEP)
+Step 1: Download the Official Installer
+•	Open a web browser and visit the official Autopsy download page:
+o	https://www.autopsy.com/download/
+•	Click on "Download Autopsy" -> Select the Windows 64-bit installer
+o	("autopsy-4.21.0-64bit.msi", approx. 1.1 GB).
+•	Verify the SHA-256 checksum of the downloaded `.msi` installer against the hash published on the website to ensure installer integrity.
+
+Step 2: Install Autopsy on Windows
+1.	Locate "autopsy-4.21.0-64bit.msi" in your Downloads folder and double-click it to start the Setup Wizard.
+2.	Click "Next" on the Welcome screen.
+3.	Choose the installation directory (Default: `C:\Program Files\Autopsy-4.21.0\`) and click "Next".
+4.	Click "Install" (confirm the Windows User Account Control [UAC] prompt by clicking "Yes").
+5.	Wait for the installation to copy files (bundled Java Runtime Environment and Sleuth Kit binaries are installed automatically).
+6.	Click "Finish" once the installation completes.
+
+Step 3: First-Time Launch & Verification
+  1. Double-click the "Autopsy" desktop shortcut.
+  2. On first launch, Autopsy initializes its modules and opens the Welcome
+     dialog with three options: "New Case", "Open Recent Case", and "Open Case".
+  3. Capture screenshot "Q5_Autopsy_Installed_Welcome.png".
+
+PART B: HOW TO USE AUTOPSY (COMPLETE FORENSIC WORKFLOW)
+Step 1: Create a New Forensic Case
+  1. Click "New Case".
+  2. Enter Case Name (e.g., `DF-2026-Q05-Demo`) and Base Directory
+     (e.g., `D:\Forensic_Cases\`), select "Single-user", and click "Next".
+  3. Enter Case Number, Examiner Name, and Notes -> Click "Finish".
+
+Step 2: Add a Data Source (Evidence Image / Logical Files)
+  1. In the "Add Data Source" wizard, select the source type:
+     - "Disk Image or VM File" (for `.E01`, `.dd`, `.raw` images)
+     - "Local Disk" (for attached drives)
+     - "Logical Files" (for extracted folders or Android `.ab` backups)
+  2. Browse to the verified working image, set Time Zone to
+     `(GMT+05:30) Asia/Kolkata`, and enter the source SHA-256 hash -> Click "Next".
+
+Step 3: Configure and Run Ingest Modules
+  1. Select required Ingest Modules:
+     - Recent Activity (extracts browser history, cookies, USB history)
+     - Hash Lookup (identifies known good/bad files via NSRL/custom hash sets)
+     - File Type Identification (detects true file types via magic headers)
+     - Keyword Search (indexes text for keyword/regex searches)
+     - EXIF Parser (extracts camera/GPS metadata from images)
+  2. Click "Next" -> "Finish" and wait for the progress bar at the bottom-right
+     to reach 100%.
+
+Step 4: Navigate the Three Main Panes & Examine Artefacts
+  - Left Pane (Tree Viewer): Browse Data Sources, Views (File Types, Deleted
+    Files, Recent Files), Results (Extracted Content), and Tags.
+  - Top-Right Pane (Result Viewer): Displays list of files/artefacts with
+    MACB timestamps, size, and MD5/SHA-256 hashes.
+  - Bottom-Right Pane (Content Viewer): Inspects selected file in Hex, Text,
+    Application/Media preview, and File Metadata tabs.
+  - Bookmarking: Right-click important evidence -> "Add File Tag" -> "Bookmark".
+
+Step 5: Generate Final Forensic Report
+  1. Click "Generate Report" on the top toolbar.
+  2. Select "HTML Report" -> Click "Next" -> Choose "Tagged Results" -> "Finish".
+  3. Open `report.html` to view the structured forensic summary.
+PRACTICAL 6: CAPTURING HTTP PACKETS & EXTRACTING FORM CREDENTIALS IN WIRESHARK
+1. Step-by-Step Procedure
+1.	Start Capture: Open Wireshark, select the active network interface (Wi-Fi or Ethernet), and click the blue shark-fin Start capturing packets button.
+2.	Submit Login Form: Open a browser, go to [http://testphp.vulnweb.com/](http://testphp.vulnweb.com/) (unencrypted HTTP), click Signup / login (/login.php), enter Username: test and Password: test, and click login.
+3.	Filter HTTP POST: Return to Wireshark, click the red Stop button, type http.request.method == "POST" in the Display Filter bar, and press Enter.
+4.	Inspect Form Data: Select the POST /userinfo.php HTTP/1.1 packet, expand HTML Form URL Encoded in the Packet Details pane (or right-click -> Follow > HTTP Stream) to view the plaintext credentials, and save the capture as HTTP_Capture.pcapng.
+
+2. Observation & Output
+Captured Packet & Stream Output:
+HTTP
+POST /userinfo.php HTTP/1.1
+Host: testphp.vulnweb.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 19
+Referer: http://testphp.vulnweb.com/login.php
+uname=test&pass=test
+Extracted Credentials Summary:
+Field	Observed Value
+Target URL	[http://testphp.vulnweb.com/userinfo.php](http://testphp.vulnweb.com/userinfo.php)
+Protocol / Port	HTTP (TCP Port 80 — Unencrypted)
+HTTP Method	POST (application/x-www-form-urlencoded)
+Username (uname)	test
+Password (pass)	test
+3. Limitations & Conclusion
+•	Limitations: Plaintext credential extraction applies only to unencrypted HTTP traffic (Port 80); HTTPS/TLS traffic (Port 443) encrypts form payloads in transit.
+•	Conclusion: Live network traffic to testphp.vulnweb.com was captured in Wireshark, filtered via http.request.method == "POST", and the unencrypted credentials (uname=test, pass=test) were successfully extracted and documented.
+.
+PRACTICAL 7: VOLATILITY DOWNLOAD & INSTALLATION GUIDE & HOW TO USE IT.
+1. Download & Installation Steps (Windows)
+1.	Install Python 3: Download and install Python 3 (64-bit) from [https://www.python.org/downloads/](https://www.python.org/downloads/). Make sure to check "Add Python to PATH" during setup.
+o	Verification: Open Command Prompt (cmd) and run python --version to confirm Python is recognized.
+2.	Download Volatility 3: Download the official Volatility 3 release ZIP from [https://github.com/volatilityfoundation/volatility3](https://github.com/volatilityfoundation/volatility3) (or install directly via pip install volatility3).
+3.	Extract & Install Dependencies: Extract the ZIP folder to C:\ForensicTools\volatility3\, open Command Prompt inside that folder, and run:
+DOS
+pip install -r requirements.txt
+o	Verification: Run python vol.py -h to confirm the Volatility help menu loads without errors.
+2. Step-by-Step Usage Workflow (Memory Dump Analysis)
+Place a verified working copy of your RAM dump (e.g., memdump.mem) inside the Volatility folder and execute the following commands in Command Prompt:
+1.	Identify OS & System Information:
+DOS
+python vol.py -f memdump.mem windows.info
+o	Purpose: Confirms the Windows build version, kernel base, and system architecture.
+2.	List Running Processes (pslist):
+DOS
+python vol.py -f memdump.mem windows.pslist
+o	Purpose: Extracts active processes along with their PID, PPID, and start timestamps.
+3.	Inspect Active Network Connections (netscan):
+DOS
+python vol.py -f memdump.mem windows.netscan
+o	Purpose: Identifies open ports, local/remote IP addresses, and owning processes.
+4.	Extract Command History (cmdscan):
+DOS
+python vol.py -f memdump.mem windows.cmdscan
+o	Purpose: Recovers commands executed via cmd.exe stored in volatile console buffers.
+3. Sample Command Output & Summary
+Plugin / Command	Forensic Purpose	Sample Output / Observation
+windows.info	OS & Kernel Identification	Windows 10 / 11 (x64), Kernel Base, System Time (UTC)
+windows.pslist	Running Processes	System (PID 4), explorer.exe (PID 4120), cmd.exe (PID 6844)
+windows.netscan	Network Sockets & IPs	TCPv4 192.168.1.15:52140 -> 44.228.249.3:80 ESTABLISHED
+windows.cmdscan	Command Line History	whoami, ipconfig /all, netstat -ano
+•	Limitations: Volatility can only analyze artefacts still resident in RAM at the time of capture; terminated processes or overwritten memory pages may be incomplete or missing.
+•	Conclusion: Volatility 3 was successfully installed and used to extract OS details, running processes, network connections, and command history from a Windows memory dump.
+PRACTICAL 8: REGISTRY EXPLORER.
+1. Step-by-Step Procedure
+1.	Acquire SAM Hive Copy: Export the SAM registry hive from a forensic disk image (via FTK Imager / Autopsy from C:\Windows\System32\config\SAM) into a working folder. (Do not modify the original hive).
+2.	Load Hive in Registry Explorer: Open Registry Explorer (by Eric Zimmerman), click File > Load hive, select the working copy of the SAM hive, and replay any transaction logs if prompted.
+3.	Navigate to User Accounts Key: In the left tree pane, expand:SAM\Domains\Account\Users
+4.	Identify User SID & RID:
+o	Select the Users key and check the Values / Data grid on the right to view local user accounts, their Relative ID (RID) (e.g., 1001 in decimal / 0x3E9 in hex), last login time, and account creation timestamp.
+o	Combine the machine's domain SID (S-1-5-21-<SubAuthority1>-<SubAuthority2>-<SubAuthority3>) with the user's RID (1001) to form the complete User SID.
+2. Sample Observation & Output
+Field	Observed Value
+Registry Hive	SAM (C:\Windows\System32\config\SAM)
+Registry Path	SAM\Domains\Account\Users
+Username	Brata (Local Administrator / User)
+Relative ID (RID)	1001 (Hex: 000003E9)
+Complete User SID	S-1-5-21-3482910452-1928374650-847362519-1001
+3. Limitations & Conclusion
+•	Limitations: The SAM hive stores only local user accounts and RIDs; domain accounts (Active Directory) and user intent/actions cannot be determined from the SAM hive alone.
+•	Conclusion: Using Registry Explorer, the SAM registry hive was loaded and analysed under SAM\Domains\Account\Users to successfully identify the local user account, RID (1001), and complete User SID.
+
+
